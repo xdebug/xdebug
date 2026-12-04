@@ -729,7 +729,7 @@ void xdebug_code_coverage_start_of_function(zend_op_array *op_array, char *funct
 		size_t i = 0;
 
 		XG_COV(branches).size = XDEBUG_VECTOR_COUNT(XG_BASE(stack)) + 32;
-		XG_COV(branches).last_branch_nr = realloc(XG_COV(branches).last_branch_nr, sizeof(int) * XG_COV(branches.size));
+		XG_COV(branches).last_branch_nr = xdrealloc(XG_COV(branches).last_branch_nr, sizeof(int) * XG_COV(branches.size));
 		for (i = orig_size; i < XG_COV(branches).size; i++) {
 			XG_COV(branches).last_branch_nr[i] = -1;
 		}
@@ -871,6 +871,7 @@ static void recreate_path_stacks(void *dummy, xdebug_hash_element *e)
 PHP_FUNCTION(xdebug_stop_code_coverage)
 {
 	zend_bool cleanup = 1;
+	int       i;
 
 	if (!XDEBUG_MODE_IS(XDEBUG_MODE_COVERAGE)) {
 		RETURN_FALSE;
@@ -896,6 +897,10 @@ PHP_FUNCTION(xdebug_stop_code_coverage)
 		}
 		XG_COV(previous_mark_filename) = NULL;
 		XG_COV(previous_mark_file) = NULL;
+
+		for (i = 0; i < XG_COV(branches).size; i++) {
+			XG_COV(branches).last_branch_nr[i] = -1;
+		}
 
 		xdebug_hash_empty(XG_COV(visited_branches));
 
