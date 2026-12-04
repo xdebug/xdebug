@@ -412,6 +412,7 @@ void xdebug_branch_info_mark_reached(zend_string *filename, char *function_name,
 		function_stack_entry *tail_fse = XDEBUG_VECTOR_TAIL(XG_BASE(stack));
 
 		/* Mark out for previous branch, if one is set */
+		fprintf(stderr, "size: %d;  level: %ld\n", XG_COV(branches).size, XDEBUG_VECTOR_COUNT(XG_BASE(stack)));
 		if (XG_COV(branches).last_branch_nr[XDEBUG_VECTOR_COUNT(XG_BASE(stack))] != -1) {
 			size_t i = 0;
 
