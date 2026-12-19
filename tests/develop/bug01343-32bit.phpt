@@ -12,7 +12,7 @@ xdebug.filename_format=
 --FILE--
 <?php
 $ar = array();
-$id = (int)730022509303030;
+$id = @(int)730022509303030;
 $ar[$id] = "test";
 var_dump($id, $ar);
 ?>
