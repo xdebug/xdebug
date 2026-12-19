@@ -5,7 +5,7 @@ xdebug.mode=debug
 --SKIPIF--
 <?php
 require __DIR__ . '/../utils.inc';
-check_reqs('linux');
+check_reqs('dbgp; linux');
 ?>
 --FILE--
 <?php
